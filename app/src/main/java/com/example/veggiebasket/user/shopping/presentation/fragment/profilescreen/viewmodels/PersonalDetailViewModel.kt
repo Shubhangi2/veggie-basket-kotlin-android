@@ -41,4 +41,10 @@ class PersonalDetailViewModel @Inject constructor(
             }
         }
     }
+
+    val type = MutableLiveData<String>()
+
+    fun setLanguage(language: String){
+        type.value = language
+    }
 }

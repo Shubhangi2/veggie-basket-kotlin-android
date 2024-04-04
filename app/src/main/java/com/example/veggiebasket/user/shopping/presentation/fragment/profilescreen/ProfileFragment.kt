@@ -14,6 +14,7 @@ import androidx.fragment.app.activityViewModels
 
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Observer
+import androidx.lifecycle.ViewModelProvider
 import androidx.navigation.fragment.findNavController
 import com.example.veggiebasket.R
 import com.example.veggiebasket.databinding.FragmentProfileBinding
@@ -23,10 +24,12 @@ import com.example.veggiebasket.user.shopping.presentation.fragment.homescreen.p
 import com.example.veggiebasket.user.shopping.presentation.fragment.profilescreen.data.PersonalData
 import com.example.veggiebasket.user.shopping.presentation.fragment.profilescreen.viewmodels.LogoutViewmodel
 import com.example.veggiebasket.user.shopping.presentation.fragment.profilescreen.viewmodels.PersonalDetailViewModel
+import com.example.veggiebasket.util.languageViewModel
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
 class ProfileFragment: Fragment() {
+
     private lateinit var binding: FragmentProfileBinding
     private val logoutVM by viewModels<LogoutViewmodel>()
     private val viewmodel: PersonalDetailViewModel by activityViewModels()
@@ -49,7 +52,12 @@ class ProfileFragment: Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         (requireActivity() as AppCompatActivity).supportActionBar?.title = getString(R.string.myaccount)
-        updateLanguageUi()
+
+        viewmodel.type.observe(viewLifecycleOwner){
+            updateLanguageUi()
+        }
+
+
         sharedPreferences = requireActivity().getSharedPreferences("MyPrefs", Context.MODE_PRIVATE)
         viewmodel.getProfileData()
         viewmodel.getProfileData.observeForever{resource->
@@ -145,6 +153,7 @@ class ProfileFragment: Fragment() {
             .setItems(languages) { _, which ->
                 val selectedLanguage = if (which == 0) "en" else "hi" // "en" for English, "hi" for Hindi
                 changeLanguage(selectedLanguage)
+                viewmodel.setLanguage(selectedLanguage)
             }
             .show()
     }
