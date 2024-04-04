@@ -48,7 +48,8 @@ class ProfileFragment: Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        (requireActivity() as AppCompatActivity).supportActionBar?.title = "Your Account"
+        (requireActivity() as AppCompatActivity).supportActionBar?.title = getString(R.string.myaccount)
+        updateLanguageUi()
         sharedPreferences = requireActivity().getSharedPreferences("MyPrefs", Context.MODE_PRIVATE)
         viewmodel.getProfileData()
         viewmodel.getProfileData.observeForever{resource->
@@ -130,9 +131,9 @@ class ProfileFragment: Fragment() {
 
     private fun updateUi(details: PersonalData){
         binding.apply {
-            profileName.text= "Hello, ${details.name}"
-            profileEmail.text = "Email : ${details.email}"
-            profileNumber.text =  "Phone : ${details.phone}"
+            profileName.text= "${getString(R.string.hello)}, ${details.name}"
+            profileEmail.text = "${getString(R.string.email)} : ${details.email}"
+            profileNumber.text =  "${getString(R.string.phone)} : ${details.phone}"
         }
     }
 
@@ -150,10 +151,28 @@ class ProfileFragment: Fragment() {
 
 
     private fun changeLanguage(languageCode: String) {
+
         val editor = sharedPreferences.edit()
         editor.putString("language", languageCode)
         editor.apply()
 
         requireActivity().recreate() // Restart activity to apply language change
+    }
+
+    private fun updateLanguageUi(){
+
+        binding.apply {
+            text1.text = getString(R.string.languageProfile)
+            text2.text = getString(R.string.selectLanguageProfile)
+            text12.text = getString(R.string.myaddressProfile)
+            text22.text = getString(R.string.manageaddress)
+            text13.text = getString(R.string.privacy)
+            text23.text = getString(R.string.viewprivacypolicy)
+            text51.text = getString(R.string.terms)
+            text25.text = getString(R.string.viewterms)
+            text14.text= getString(R.string.logout)
+            text24.text = getString(R.string.viewlogout)
+
+        }
     }
 }

@@ -6,6 +6,7 @@
     <string name="login">Login</string>
     <string name="email">Email</string>
     <string name="passwrod">Password</string>
+    <string name="phone">Phone</string>
     <string name="forget">Forget Password?</string>
     <string name="donthaveaccount">Don\'t have an account? Sign Up</string>
     <string name="resetpassword">Reset Password</string>
@@ -42,6 +43,20 @@
 
     //account
     <string name="hello">Hello</string>
+    <string name="edit">Edit</string>
+    <string name="languageProfile">Language</string>
+    <string name="selectLanguageProfile">Select Your Language</string>
+    <string name="myaddressProfile">My Address</string>
+    <string name="manageaddress">Manage Your Address</string>
+
+    <string name="privacy">Privacy Policy</string>
+    <string name="viewprivacypolicy">View Privacy Policy</string>
+
+    <string name="terms">Terms &amp; Conditions</string>
+    <string name="viewterms">View Terms &amp; Conditions</string>
+    <string name="viewlogout">Your account will logout</string>
+    <string name="myaccount">My Account</string>
+
 
 
 

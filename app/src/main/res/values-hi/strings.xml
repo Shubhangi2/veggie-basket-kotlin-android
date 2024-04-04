@@ -40,4 +40,22 @@
     <string name="Search">सर्च</string>
     <string name="Profile">प्रोफाइल</string>
     <string name="Products">प्रोडक्ट्स</string>
+
+
+    //account
+    <string name="hello">नमस्ते</string>
+    <string name="edit">एडिट</string>
+    <string name="languageProfile">भाषा</string>
+    <string name="selectLanguageProfile">अपनी भाषा का चयन करें</string>
+    <string name="myaddressProfile">मेरा पता</string>
+    <string name="manageaddress">अपना पता प्रबंधित करें</string>
+
+    <string name="privacy">गोपनीयता नीति</string>
+    <string name="viewprivacypolicy">गोपनीयता नीति देखें</string>
+    <string name="phone">फ़ोन</string>
+
+    <string name="terms">नियम एवं शर्तें</string>
+    <string name="viewterms">नियम एवं शर्तें देखें</string>
+    <string name="viewlogout">आपका खाता लॉगआउट हो जाएगा</string>
+    <string name="myaccount">माय अकाउंट</string>
 </resources>
