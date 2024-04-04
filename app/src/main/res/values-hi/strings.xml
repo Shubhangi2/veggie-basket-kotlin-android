@@ -3,8 +3,19 @@
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">नमस्कार रिक्त अंश</string>
     <string name="knowYourProduct">वानस्पतिक रूप से, आम एक ड्रूप है, जिसमें एक बाहरी छिलका, एक मांसल खाद्य भाग और एक बीज को घेरने वाला एक केंद्रीय पत्थर होता है - जिसे गुठलीदार फल भी कहा जाता है, जैसे बेर, चेरी या आड़ू।</string>
-    <string name="profile_name">नमस्ते, %1$s</string>
-    <string name="profile_email">ईमेल: %1$s</string>
-    <string name="profile_phone">फ़ोन: %1$s</string>
+    <string name="login">लॉग इन करें</string>
+    <string name="email">ईमेल</string>
+    <string name="passwrod">पासवर्ड</string>
+    <string name="forget">पासवर्ड भूल गए\?</string>
+    <string name="donthaveaccount">क्या आपके पास खाता नहीं है\? साइन अप करें</string>
+    <string name="resetpassword">पासवर्ड रीसेट</string>
+    <string name="sendresetlink">हम आपके ईमेल पर पासवर्ड रीसेट लिंक भेजेंगे</string>
+    <string name="cancel">रद्द करना</string>
+    <string name="send">भेजना</string>
 
+    //sign up
+    <string name="name">नाम</string>
+    <string name="signup">साइन अप करें</string>
+    <string name="singupasseller">विक्रेता के रूप में साइन अप करें</string>
+    <string name="alreadyhaveaccount">पहले से ही खाता है\? लॉग इन करें</string>
 </resources>

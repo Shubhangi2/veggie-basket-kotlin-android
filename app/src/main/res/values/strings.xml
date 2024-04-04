@@ -3,4 +3,21 @@
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
     <string name="knowYourProduct">Botanically, mango is a drupe, consisting of an outer skin, a fleshy edible portion, and a central stone enclosing a single seed – also called stone fruit, like a plum, cherry, or peach.</string>
+    <string name="login">Login</string>
+    <string name="email">Email</string>
+    <string name="passwrod">Password</string>
+    <string name="forget">Forget Password?</string>
+    <string name="donthaveaccount">Don\'t have an account? Sign Up</string>
+    <string name="resetpassword">Reset Password</string>
+    <string name="sendresetlink">We will send password reset link to your email</string>
+    <string name="cancel">Cancel</string>
+    <string name="send">Send</string>
+
+    //sign up
+    <string name="name">Name</string>
+    <string name="signup">Sign Up</string>
+    <string name="singupasseller">Sign Up as Seller</string>
+    <string name="alreadyhaveaccount">Already have account? Login</string>
+
+
 </resources>

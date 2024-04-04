@@ -31,7 +31,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="32dp"
-                android:text="LOGIN"
+                android:text="@string/login"
                 android:textColor="@color/red"
                 android:textSize="28sp"
                 android:textStyle="bold"
@@ -75,7 +75,7 @@
                 android:layout_height="wrap_content"
 
                 android:backgroundTint="@color/v_green"
-                android:text="Login"
+                android:text="@string/login"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintHorizontal_bias="0.497"
@@ -87,7 +87,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
 
-                android:text="Email"
+                android:text="@string/email"
                 android:textColor="@color/black"
                 android:textSize="16sp"
                 app:layout_constraintBottom_toTopOf="@+id/LoginEmail"
@@ -99,7 +99,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
 
-                android:text="Password"
+                android:text="@string/passwrod"
                 android:textColor="@color/black"
                 android:textSize="16sp"
                 app:layout_constraintBottom_toTopOf="@+id/LoginPassword"
@@ -117,6 +117,7 @@
                 app:layout_constraintEnd_toEndOf="@+id/LoginBtn"
                 app:layout_constraintStart_toStartOf="@+id/LoginBtn"
                 app:layout_constraintTop_toTopOf="@+id/LoginBtn" />
+
         </androidx.constraintlayout.widget.ConstraintLayout>
 
 
@@ -125,7 +126,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginBottom="48dp"
-            android:text="Don't Have Account? Sign up"
+            android:text="@string/donthaveaccount"
             android:textColor="@color/white"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
@@ -138,7 +139,7 @@
             android:layout_height="wrap_content"
 
             android:layout_marginBottom="16dp"
-            android:text="Forget Password ?"
+            android:text="@string/forget"
             android:textColor="@color/white"
             app:layout_constraintBottom_toTopOf="@+id/backToSignup"
             app:layout_constraintEnd_toEndOf="parent"

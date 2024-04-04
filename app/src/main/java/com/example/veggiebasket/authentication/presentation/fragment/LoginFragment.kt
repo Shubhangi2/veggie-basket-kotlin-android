@@ -1,6 +1,8 @@
 package com.example.veggiebasket.authentication.presentation.fragment
 
+import android.content.Context
 import android.content.Intent
+import android.content.SharedPreferences
 import android.os.Bundle
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
@@ -27,6 +29,7 @@ import kotlinx.coroutines.launch
 class LoginFragment : Fragment() {
     private lateinit var binding : FragmentLoginBinding
     private val authViewModel by viewModels<AuthViewModel>()
+    private lateinit var sharedPreferences: SharedPreferences
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -35,6 +38,10 @@ class LoginFragment : Fragment() {
         // Inflate the layout for this fragment
         binding = FragmentLoginBinding.inflate(inflater, container, false)
 
+        sharedPreferences = requireActivity().getSharedPreferences("MyPrefs", Context.MODE_PRIVATE)
+        binding.LoginHeadingTV.setOnClickListener{
+                changeLanguage("hi")
+        }
 
         binding.LoginBtn.setOnClickListener{
             val email: String = binding.LoginEmail.text.toString()
@@ -112,5 +119,13 @@ class LoginFragment : Fragment() {
 
 
         return binding.root
+    }
+
+    private fun changeLanguage(languageCode: String) {
+        val editor = sharedPreferences.edit()
+        editor.putString("language", languageCode)
+        editor.apply()
+
+        requireActivity().recreate() // Restart activity to apply language change
     }
 }
