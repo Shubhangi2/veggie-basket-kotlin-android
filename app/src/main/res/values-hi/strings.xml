@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">किसान सब्जी टोकरी</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">नमस्कार रिक्त अंश</string>
+    <string name="knowYourProduct">वानस्पतिक रूप से, आम एक ड्रूप है, जिसमें एक बाहरी छिलका, एक मांसल खाद्य भाग और एक बीज को घेरने वाला एक केंद्रीय पत्थर होता है - जिसे गुठलीदार फल भी कहा जाता है, जैसे बेर, चेरी या आड़ू।</string>
+    <string name="profile_name">नमस्ते, %1$s</string>
+    <string name="profile_email">ईमेल: %1$s</string>
+    <string name="profile_phone">फ़ोन: %1$s</string>
+
+</resources>
