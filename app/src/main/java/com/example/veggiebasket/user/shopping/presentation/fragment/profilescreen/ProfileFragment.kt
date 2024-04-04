@@ -1,5 +1,7 @@
 package com.example.veggiebasket.user.shopping.presentation.fragment.profilescreen
 
+import android.content.Context
+import android.content.SharedPreferences
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -28,6 +30,8 @@ class ProfileFragment: Fragment() {
     private lateinit var binding: FragmentProfileBinding
     private val logoutVM by viewModels<LogoutViewmodel>()
     private val viewmodel: PersonalDetailViewModel by activityViewModels()
+    private lateinit var sharedPreferences: SharedPreferences
+
 
 
     override fun onCreateView(
@@ -45,6 +49,7 @@ class ProfileFragment: Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         (requireActivity() as AppCompatActivity).supportActionBar?.title = "Your Account"
+        sharedPreferences = requireActivity().getSharedPreferences("MyPrefs", Context.MODE_PRIVATE)
         viewmodel.getProfileData()
         viewmodel.getProfileData.observeForever{resource->
             when(resource){
@@ -77,8 +82,8 @@ class ProfileFragment: Fragment() {
 
 
 
-            consMyorders.setOnClickListener{
-                findNavController().navigate(R.id.action_profileFragment_to_myOrderFragment)
+            consLanguage.setOnClickListener{
+                showLanguageSelectionDialog()
             }
             
             consMyaddress.setOnClickListener{
@@ -129,5 +134,26 @@ class ProfileFragment: Fragment() {
             profileEmail.text = "Email : ${details.email}"
             profileNumber.text =  "Phone : ${details.phone}"
         }
+    }
+
+    private fun showLanguageSelectionDialog() {
+        val languages = arrayOf("English", "Hindi")
+
+        AlertDialog.Builder(requireContext())
+            .setTitle("Select Language")
+            .setItems(languages) { _, which ->
+                val selectedLanguage = if (which == 0) "en" else "hi" // "en" for English, "hi" for Hindi
+                changeLanguage(selectedLanguage)
+            }
+            .show()
+    }
+
+
+    private fun changeLanguage(languageCode: String) {
+        val editor = sharedPreferences.edit()
+        editor.putString("language", languageCode)
+        editor.apply()
+
+        requireActivity().recreate() // Restart activity to apply language change
     }
 }

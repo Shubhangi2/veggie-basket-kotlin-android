@@ -41,7 +41,7 @@ class CartFragment: Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        (requireActivity() as AppCompatActivity).supportActionBar?.title = "Your Basket"
+        (requireActivity() as AppCompatActivity).supportActionBar?.title = getString(R.string.mybasket)
         fetchCartProduct()
 
     }

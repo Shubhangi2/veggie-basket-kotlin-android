@@ -15,6 +15,7 @@ import com.example.veggiebasket.R
 import com.example.veggiebasket.authentication.presentation.AuthActivity
 import com.example.veggiebasket.authentication.presentation.viewmodel.AuthViewModel
 import com.example.veggiebasket.databinding.ActivityMainBinding
+import com.example.veggiebasket.util.LanguageUtils
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
@@ -31,6 +32,9 @@ class MainActivity : AppCompatActivity() {
 
         val toolbar: Toolbar = findViewById(R.id.toolbar)
         setSupportActionBar(toolbar)
+
+        val language = LanguageUtils.getSavedLanguage(this)
+        LanguageUtils.setLocale(this, language)
 
         navController = findNavController(R.id.ShoppingHostFragment)
         binding.bottomNavigation.setupWithNavController(navController)

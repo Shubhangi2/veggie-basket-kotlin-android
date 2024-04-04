@@ -19,5 +19,30 @@
     <string name="singupasseller">Sign Up as Seller</string>
     <string name="alreadyhaveaccount">Already have account? Login</string>
 
+    //homepage
+    <string name="specialveggie">Special Veggies</string>
+    <string name="categories">Categories</string>
+    <string name="kisanVeggieBasket">Kisan Veggie Basket</string>
+    <string name="logout">Logout</string>
+    <string name="buynow">Buy Now</string>
+    <string name="yourbasket">Your Basket</string>
+    <string name="price">Price</string>
+    <string name="offer">Offer</string>
+    <string name="remove">Remove</string>
+    <string name="mybasket">My Basket</string>
+    <string name="myorder">My Order</string>
+    <string name="soldby">Sold by</string>
+
+    //menus
+    <string name="home">Home</string>
+    <string name="Cart">Cart</string>
+    <string name="Search">Search</string>
+    <string name="Profile">Profile</string>
+    <string name="Products">Products</string>
+
+    //account
+    <string name="hello">Hello</string>
+
+
 
 </resources>

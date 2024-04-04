@@ -50,7 +50,7 @@ class HomeFragment: Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        (requireActivity() as AppCompatActivity).supportActionBar?.title = "Kisan Veggie Basket"
+        (requireActivity() as AppCompatActivity).supportActionBar?.title = getString(R.string.kisanVeggieBasket)
 
         homeAdapter = HomeAdapter {categoryName->
             viewmodel.onCategoryItemClick(categoryName)

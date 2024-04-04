@@ -42,7 +42,7 @@ class MyOrderMainFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        (requireActivity() as AppCompatActivity).supportActionBar?.title = "Your Order"
+        (requireActivity() as AppCompatActivity).supportActionBar?.title = getString(R.string.myorder)
 
         lifecycleScope.launch {
             viewmodel.orderProduct.collect{resource->

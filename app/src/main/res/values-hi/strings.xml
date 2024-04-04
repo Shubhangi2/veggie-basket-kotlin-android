@@ -18,4 +18,26 @@
     <string name="signup">साइन अप करें</string>
     <string name="singupasseller">विक्रेता के रूप में साइन अप करें</string>
     <string name="alreadyhaveaccount">पहले से ही खाता है\? लॉग इन करें</string>
+
+    //homepage
+    <string name="specialveggie">विशेष सब्जियाँ</string>
+    <string name="categories">कैटेगरीज</string>
+    <string name="kisanVeggieBasket">किसान व्हेजी बास्केट</string>
+    <string name="logout">लॉग आउट</string>
+    <string name="buynow">अभी खरीदें</string>
+    <string name="yourbasket">माय बास्केट</string>
+    <string name="price">कीमत</string>
+    <string name="offer">ऑफर</string>
+    <string name="remove"> रिमुव्ह</string>
+    <string name="mybasket">माय बास्केट</string>
+    <string name="myorder">माय ऑर्डर</string>
+    <string name="soldby">द्वारा बेचा</string>
+
+
+    //menus
+    <string name="home">होम</string>
+    <string name="Cart">कार्ट</string>
+    <string name="Search">सर्च</string>
+    <string name="Profile">प्रोफाइल</string>
+    <string name="Products">प्रोडक्ट्स</string>
 </resources>
