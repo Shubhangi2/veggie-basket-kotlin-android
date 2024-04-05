@@ -77,5 +77,19 @@
     <string name="yes">Yes</string>
     <string name="no">No</string>
 
+    //your address
+    <string name="youraddress">Your Address</string>
+    <string name="addressline1">Enter address line 1</string>
+    <string name="addressline2">Enter address line 2</string>
+    <string name="entercity">Enter City</string>
+    <string name="postalcode">Enter Postal Code</string>
+    <string name="entercountry">Enter Country</string>
+    <string name="addaddress">Add Address</string>
+    <string name="editaddress">Edit Address</string>
+    <string name="setaddress">Set Address</string>
+    <string name="yourstate">Enter State</string>
+
+
+
 
 </resources>

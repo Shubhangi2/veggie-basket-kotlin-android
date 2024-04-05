@@ -79,6 +79,20 @@
     <string name="no">नहीं</string>
 
 
+    //address
+    <string name="youraddress">आपका पता</string>
+    <string name="addressline1">पंक्ति 1 दर्ज करें</string>
+    <string name="addressline2">पंक्ति 2 दर्ज करें</string>
+    <string name="entercity">शहर दर्ज करें</string>
+    <string name="postalcode">डाक कोड दर्ज करें</string>
+    <string name="entercountry">देश का नाम दर्ज करें</string>
+    <string name="addaddress">पता जोड़ें</string>
+    <string name="editaddress">पता संपादित करें</string>
+    <string name="setaddress">पता निर्धारित करें</string>
+    <string name="yourstate">राज्य दर्ज करें</string>
+
+
+
 
 
 
