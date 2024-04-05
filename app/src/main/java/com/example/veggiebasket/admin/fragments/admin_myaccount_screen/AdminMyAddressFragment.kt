@@ -39,7 +39,7 @@ class AdminMyAddressFragment : Fragment() {
             when(resource){
                 is CategoryResource.Error -> {
                     Toast.makeText(requireContext(), "snapshot doesn't exist", Toast.LENGTH_SHORT).show()
-                    binding.myaddressbuttonSubmit22.text = "Add address"
+                    binding.myaddressbuttonSubmit22.text = "${getString(R.string.addaddress)}"
                 }
                 is CategoryResource.Loading -> {
 
@@ -47,7 +47,7 @@ class AdminMyAddressFragment : Fragment() {
                 is CategoryResource.Success -> {
                     Toast.makeText(requireContext(), "exist", Toast.LENGTH_SHORT).show()
                     binding.lladdress22.visibility = View.VISIBLE
-                    binding.myaddressbuttonSubmit22.text = "Change address"
+                    binding.myaddressbuttonSubmit22.text = "${getString(R.string.changeaddress)}"
                     val data = resource.data
                     setTextData(data)
 
