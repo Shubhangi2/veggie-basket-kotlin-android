@@ -91,6 +91,16 @@
     <string name="changeaddress">Change Address</string>
 
 
+    //edit personal details
+    <string name="editpersonal">Edit Personal Details</string>
+    <string name="yourname">Enter Your Name</string>
+    <string name="youremail">Enter Your Email</string>
+    <string name="yourphone">Enter Your Phone Number</string>
+    <string name="savedetails">Save Details</string>
+    <string name="yourbirth">Select Date of Birth</string>
+
+
+
 
 
 </resources>

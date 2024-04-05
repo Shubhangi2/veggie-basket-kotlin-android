@@ -93,6 +93,17 @@
     <string name="changeaddress">अपना पता बदलें</string>
 
 
+    //personal details edit
+    <string name="editpersonal">व्यक्तिगत विवरण संपादित करें</string>
+    <string name="yourname">अपना नाम दर्ज करें</string>
+    <string name="youremail">अपना नाम दर्ज करें</string>
+    <string name="yourphone">अपना नाम दर्ज करें</string>
+    <string name="savedetails">सेव डिटेल्स</string>
+    <string name="yourbirth">जन्मतिथि चुनें</string>
+
+
+
+
 
 
 
