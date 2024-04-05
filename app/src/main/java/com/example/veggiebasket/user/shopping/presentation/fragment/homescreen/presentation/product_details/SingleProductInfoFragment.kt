@@ -266,10 +266,12 @@ class SingleProductInfoFragment : Fragment(), PaymentResultListener {
                     Toast.makeText(requireContext(), "Please select mode of payment", Toast.LENGTH_SHORT).show()
                 }
             }else{
-                Toast.makeText(requireContext(), "please select quantity", Toast.LENGTH_SHORT).show()
-            }
+                    Toast.makeText(requireContext(), "product details are null", Toast.LENGTH_SHORT).show()
+
+                }
         }else{
-            Toast.makeText(requireContext(), "product details are null", Toast.LENGTH_SHORT).show()
+            Toast.makeText(requireContext(), "please select quantity", Toast.LENGTH_SHORT).show()
+
         }
     }
 

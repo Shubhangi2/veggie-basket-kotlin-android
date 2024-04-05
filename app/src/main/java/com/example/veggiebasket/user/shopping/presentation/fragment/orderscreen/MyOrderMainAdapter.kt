@@ -24,7 +24,7 @@ class MyOrderMainAdapter(
             binding.apply {
                date.text = "${context.getString(R.string.productOrderedOn)} ${product.date}"
                 name.text = product.name
-                price.text = "${context.getString(R.string.price)} : ${product.price}₹"
+                price.text = "${context.getString(R.string.price)} : ₹${product.price}"
                 quantity.text = "${context.getString(R.string.quantity)}: ${product.qty}"
                 totalAmount.text = "₹${product.qty.toInt() * product.price.toInt()}"
                 soldby.text = "${context.getString(R.string.soldby)}: ${product.sellerName}"

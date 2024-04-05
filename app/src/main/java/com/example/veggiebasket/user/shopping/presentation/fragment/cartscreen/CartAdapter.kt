@@ -26,7 +26,7 @@ class CartAdapter(
         private val binding = CartSinglerowBinding.bind(itemView)
         fun bind(product: FetchProduct){
             binding.CSRname.text = product.name
-            binding.CSRprice.text = "${context.getString(R.string.price)}: ${product.price}₹"
+            binding.CSRprice.text = "${context.getString(R.string.price)}: ₹${product.price}"
             binding.CSRofferpercentage.text = "${context.getString(R.string.offer)} ${product.offerPercentage}%"
             binding.quantity.text = "${context.getString(R.string.soldby)} ${product.sellerName}"
             binding.CSRremove.setOnClickListener{
