@@ -56,8 +56,10 @@
     <string name="viewterms">View Terms &amp; Conditions</string>
     <string name="viewlogout">Your account will logout</string>
     <string name="myaccount">My Account</string>
+    <string name="quantity">Quantity</string>
 
-
+    <string name="productOrderedOn">product ordered on</string>
+    <string name="buyagain">Buy Again</string>
 
 
 </resources>

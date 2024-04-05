@@ -23,6 +23,7 @@ import com.example.veggiebasket.user.shopping.presentation.fragment.homescreen.p
 import com.example.veggiebasket.user.shopping.presentation.fragment.homescreen.presentation.adapter.SpecialProductAdapter
 import com.example.veggiebasket.user.shopping.presentation.fragment.homescreen.presentation.viewmodel.HomeViewModel
 import com.example.veggiebasket.user.shopping.presentation.fragment.homescreen.presentation.viewmodel.ProductDetailViewModel
+import com.example.veggiebasket.user.shopping.presentation.fragment.profilescreen.viewmodels.PersonalDetailViewModel
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 
@@ -33,6 +34,7 @@ class HomeFragment: Fragment() {
     private lateinit var homeAdapter : HomeAdapter
     private lateinit var specialAdapter: SpecialProductAdapter
     private val viewmodelProductData: ProductDetailViewModel by activityViewModels()
+    private val viewmodelPD: PersonalDetailViewModel by activityViewModels()
 
     private val viewmodel by viewModels<HomeViewModel>()
 
@@ -50,7 +52,12 @@ class HomeFragment: Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
+        viewmodelPD.type.observe(viewLifecycleOwner){
+            Log.d("myhome", "inside viewmodelPD")
+            (requireActivity() as AppCompatActivity).supportActionBar?.title = getString(R.string.kisanVeggieBasket)
+        }
         (requireActivity() as AppCompatActivity).supportActionBar?.title = getString(R.string.kisanVeggieBasket)
+
 
         homeAdapter = HomeAdapter {categoryName->
             viewmodel.onCategoryItemClick(categoryName)
@@ -92,7 +99,6 @@ class HomeFragment: Fragment() {
             viewmodel.specialProduct.collect{resource ->
                 when(resource){
                     is CategoryResource.Error -> {
-                        Toast.makeText(context, "failure ${resource.message.toString()}", Toast.LENGTH_SHORT).show()
                     }
                     is CategoryResource.Loading -> {
                         Toast.makeText(context, "loading", Toast.LENGTH_SHORT).show()

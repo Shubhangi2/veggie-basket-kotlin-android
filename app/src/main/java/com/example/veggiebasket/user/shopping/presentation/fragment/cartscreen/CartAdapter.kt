@@ -1,17 +1,21 @@
 package com.example.veggiebasket.user.shopping.presentation.fragment.cartscreen
 
+import android.content.Context
+import android.provider.Settings.Global.getString
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import androidx.recyclerview.widget.RecyclerView.Recycler
 import com.bumptech.glide.Glide
+import com.example.veggiebasket.R
 import com.example.veggiebasket.databinding.CartSinglerowBinding
 import com.example.veggiebasket.databinding.FragmentCartBinding
 import com.example.veggiebasket.databinding.SingleCategoryLayoutBinding
 import com.example.veggiebasket.user.shopping.presentation.fragment.homescreen.data.FetchProduct
 
 class CartAdapter(
+    val context: Context,
     val list: ArrayList<FetchProduct>,
     private val navigateToProductDetailInfo: (FetchProduct) -> Unit,
     private val removeDetail: (FetchProduct) -> Unit
@@ -22,15 +26,19 @@ class CartAdapter(
         private val binding = CartSinglerowBinding.bind(itemView)
         fun bind(product: FetchProduct){
             binding.CSRname.text = product.name
-            binding.CSRprice.text = "Price: ${product.price}"
-            binding.CSRofferpercentage.text = "Offer ${product.offerPercentage}%"
-            binding.quantity.text = "Sold by : ${product.sellerName}"
+            binding.CSRprice.text = "${context.getString(R.string.price)}: ${product.price}₹"
+            binding.CSRofferpercentage.text = "${context.getString(R.string.offer)} ${product.offerPercentage}%"
+            binding.quantity.text = "${context.getString(R.string.soldby)} ${product.sellerName}"
             binding.CSRremove.setOnClickListener{
                 removeDetail(product)
             }
 
             binding.cartBuyNow.setOnClickListener{
                 navigateToProductDetailInfo(product)
+            }
+            binding.apply {
+                CSRremove.text = context.getString(R.string.remove)
+                cartBuyNow.text= context.getString(R.string.buynow)
             }
             val imageUrlMap = product.imageUrl
 

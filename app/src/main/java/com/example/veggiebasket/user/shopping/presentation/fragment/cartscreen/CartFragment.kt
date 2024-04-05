@@ -18,6 +18,7 @@ import com.example.veggiebasket.databinding.FragmentCartBinding
 import com.example.veggiebasket.user.shopping.presentation.fragment.homescreen.data.FetchProduct
 import com.example.veggiebasket.user.shopping.presentation.fragment.homescreen.domain.util.CategoryResource
 import com.example.veggiebasket.user.shopping.presentation.fragment.homescreen.presentation.viewmodel.ProductDetailViewModel
+import com.example.veggiebasket.user.shopping.presentation.fragment.profilescreen.viewmodels.PersonalDetailViewModel
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.launch
@@ -27,6 +28,8 @@ class CartFragment: Fragment() {
     private lateinit var binding: FragmentCartBinding
     private  val viewmodel by viewModels<CartViewModel>()
     private val viewmodelproductdetail: ProductDetailViewModel by activityViewModels()
+    private val languageVM: PersonalDetailViewModel by activityViewModels()
+
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
@@ -40,6 +43,14 @@ class CartFragment: Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        languageVM.type.observe(viewLifecycleOwner){
+            (requireActivity() as AppCompatActivity).supportActionBar?.title = getString(R.string.kisanVeggieBasket)
+            fetchCartProduct()
+            binding.apply {
+                textview123.text = getString(R.string.mybasket)
+            }
+
+        }
 
         (requireActivity() as AppCompatActivity).supportActionBar?.title = getString(R.string.mybasket)
         fetchCartProduct()
@@ -51,6 +62,7 @@ class CartFragment: Fragment() {
             cartRV.apply {
                 layoutManager = LinearLayoutManager(requireContext())
                 adapter = CartAdapter(
+                    requireContext(),
                     list,
                     navigateToProductDetailInfo = {
                         onBuyNowClick(it)
@@ -74,7 +86,6 @@ class CartFragment: Fragment() {
                 fetchCartProduct()
             }
         }
-
     }
 
     private fun fetchCartProduct(){

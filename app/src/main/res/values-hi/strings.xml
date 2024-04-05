@@ -58,4 +58,9 @@
     <string name="viewterms">नियम एवं शर्तें देखें</string>
     <string name="viewlogout">आपका खाता लॉगआउट हो जाएगा</string>
     <string name="myaccount">माय अकाउंट</string>
+    <string name="quantity">मात्रा</string>
+    <string name="productOrderedOn">प्रोडक्ट का ऑर्डर दिया गया</string>
+    <string name="buyagain">फिर से खरीदें</string>
+
+
 </resources>

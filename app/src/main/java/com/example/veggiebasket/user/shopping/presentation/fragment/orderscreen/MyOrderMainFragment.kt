@@ -19,6 +19,7 @@ import com.example.veggiebasket.user.shopping.presentation.fragment.homescreen.d
 import com.example.veggiebasket.user.shopping.presentation.fragment.homescreen.data.MyOrderData
 import com.example.veggiebasket.user.shopping.presentation.fragment.homescreen.domain.util.CategoryResource
 import com.example.veggiebasket.user.shopping.presentation.fragment.homescreen.presentation.viewmodel.ProductDetailViewModel
+import com.example.veggiebasket.user.shopping.presentation.fragment.profilescreen.viewmodels.PersonalDetailViewModel
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 
@@ -28,6 +29,8 @@ class MyOrderMainFragment : Fragment() {
     private lateinit var binding: FragmentMyOrderMainBinding
     private  val viewmodel by viewModels<MyOrderMainViewModel>()
     private val viewmodelproductdetail: ProductDetailViewModel by activityViewModels()
+    private val languageVM: PersonalDetailViewModel by activityViewModels()
+
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -42,8 +45,18 @@ class MyOrderMainFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        (requireActivity() as AppCompatActivity).supportActionBar?.title = getString(R.string.myorder)
+        languageVM.type.observe(viewLifecycleOwner){
+            (requireActivity() as AppCompatActivity).supportActionBar?.title = getString(R.string.kisanVeggieBasket)
+            fetchProduct()
+            binding.textview123333.text = getString(R.string.myorder)
+        }
+        (requireActivity() as AppCompatActivity).supportActionBar?.title = getString(R.string.kisanVeggieBasket)
 
+        fetchProduct()
+
+    }
+
+    private fun fetchProduct(){
         lifecycleScope.launch {
             viewmodel.orderProduct.collect{resource->
                 when(resource){
@@ -65,7 +78,7 @@ class MyOrderMainFragment : Fragment() {
         binding.apply {
             orderRV.apply {
                 layoutManager = LinearLayoutManager(requireContext())
-                adapter = MyOrderMainAdapter(list){
+                adapter = MyOrderMainAdapter(requireContext(), list){
                     val product = FetchProduct(
                         it.id,
                         it.name,

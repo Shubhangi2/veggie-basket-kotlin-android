@@ -1,15 +1,18 @@
 package com.example.veggiebasket.user.shopping.presentation.fragment.orderscreen
 
+import android.content.Context
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
+import com.example.veggiebasket.R
 import com.example.veggiebasket.databinding.SingleOrderLayoutBinding
 import com.example.veggiebasket.user.shopping.presentation.fragment.homescreen.data.FetchProduct
 import com.example.veggiebasket.user.shopping.presentation.fragment.homescreen.data.MyOrderData
 
 class MyOrderMainAdapter(
+    private val context: Context,
     val list: ArrayList<MyOrderData>,
     private val orderAgain: (MyOrderData) -> Unit
 
@@ -19,12 +22,12 @@ class MyOrderMainAdapter(
         private val binding = SingleOrderLayoutBinding.bind(itemView)
         fun bind(product: MyOrderData){
             binding.apply {
-               date.text = "Ordered on ${product.date}"
+               date.text = "${context.getString(R.string.productOrderedOn)} ${product.date}"
                 name.text = product.name
-                price.text = "Price : ${product.price}"
-                quantity.text = "Qty: ${product.qty}"
+                price.text = "${context.getString(R.string.price)} : ${product.price}₹"
+                quantity.text = "${context.getString(R.string.quantity)}: ${product.qty}"
                 totalAmount.text = "₹${product.qty.toInt() * product.price.toInt()}"
-                soldby.text = "sold by: ${product.sellerName}"
+                soldby.text = "${context.getString(R.string.soldby)}: ${product.sellerName}"
                 buyAgainBtn.setOnClickListener {
                     orderAgain(product)
                 }

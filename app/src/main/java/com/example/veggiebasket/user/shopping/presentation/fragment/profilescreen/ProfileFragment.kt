@@ -111,10 +111,6 @@ class ProfileFragment: Fragment() {
                 logoutVM.showDialog()
             }
 
-
-
-            
-            
         }
     }
 

@@ -7,7 +7,7 @@
     android:layout_height="match_parent"
     tools:context=".user.shopping.presentation.fragment.orderscreen.MyOrderMainFragment">
     <TextView
-        android:id="@+id/textview12"
+        android:id="@+id/textview123333"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="My Orders"
@@ -32,6 +32,6 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.5"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/textview12"/>
+        app:layout_constraintTop_toBottomOf="@+id/textview123333"/>
 
 </androidx.constraintlayout.widget.ConstraintLayout>
