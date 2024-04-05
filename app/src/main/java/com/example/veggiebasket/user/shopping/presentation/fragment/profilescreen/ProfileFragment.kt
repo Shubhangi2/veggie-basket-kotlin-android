@@ -117,14 +117,14 @@ class ProfileFragment: Fragment() {
 
     private fun showLogoutDialog() {
         AlertDialog.Builder(requireContext())
-            .setTitle("Logout")
-            .setMessage("Do you really want to logout?")
-            .setPositiveButton("Yes") { _, _ ->
+            .setTitle("${getString(R.string.logout)}")
+            .setMessage("${getString(R.string.reallylogout)}")
+            .setPositiveButton("${getString(R.string.yes)}") { _, _ ->
                 // Handle logout
                 logoutVM.logout()
                 logoutVM.hideDialog()
             }
-            .setNegativeButton("No") { dialog, _ ->
+            .setNegativeButton("${getString(R.string.no)}") { dialog, _ ->
                 // Dismiss the dialog
                 dialog.dismiss()
                 logoutVM.hideDialog()
@@ -145,7 +145,7 @@ class ProfileFragment: Fragment() {
         val languages = arrayOf("English", "Hindi")
 
         AlertDialog.Builder(requireContext())
-            .setTitle("Select Language")
+            .setTitle("${getString(R.string.selectLanguage)}")
             .setItems(languages) { _, which ->
                 val selectedLanguage = if (which == 0) "en" else "hi" // "en" for English, "hi" for Hindi
                 changeLanguage(selectedLanguage)

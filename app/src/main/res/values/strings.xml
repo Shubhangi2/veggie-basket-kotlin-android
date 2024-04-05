@@ -61,5 +61,21 @@
     <string name="productOrderedOn">product ordered on</string>
     <string name="buyagain">Buy Again</string>
 
+    //single product details
+    <string name="afterOfferApplied">After Offer Applied</string>
+    <string name="freedelivery">Free Delivery</string>
+    <string name="selectqty">Select Quantity</string>
+    <string name="totalamt">Total Amount</string>
+    <string name="knowyourproduct">Know Your Product</string>
+    <string name="cashondelivery">Cash On Delivery</string>
+    <string name="OnlinePayment">Online Payment</string>
+    <string name="addtocart">Add to cart</string>
+    <string name="selectmodepayment">Select Mode of Payment</string>
+    <string name="pay">Pay</string>
+    <string name="selectLanguage">Select Langauge</string>
+    <string name="reallylogout">Do you really want to logout?</string>
+    <string name="yes">Yes</string>
+    <string name="no">No</string>
+
 
 </resources>

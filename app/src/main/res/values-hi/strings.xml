@@ -62,5 +62,24 @@
     <string name="productOrderedOn">प्रोडक्ट को आर्डर किया गया </string>
     <string name="buyagain">फिर से खरीदें</string>
 
+    //single product detail
+    <string name="afterOfferApplied">ऑफर लागू होने के बाद</string>
+    <string name="freedelivery">नि:शुल्क डिलिवरी</string>
+    <string name="selectqty">मात्रा चुनें</string>
+    <string name="totalamt">कुल राशि</string>
+    <string name="knowyourproduct">अपने प्रोडक्ट को जानें</string>
+    <string name="cashondelivery">डिलवरी पर नकदी</string>
+    <string name="OnlinePayment">ऑनलाइन भुगतान</string>
+    <string name="addtocart">कार्ट में जोड़ें</string>
+    <string name="selectmodepayment">भुगतान का तरीका चुनें</string>
+    <string name="pay">पे </string>
+    <string name="selectLanguage">भाषा चुने</string>
+    <string name="reallylogout">क्या आप वाकई लॉगआउट करना चाहते हैं?</string>
+    <string name="yes">हाँ</string>
+    <string name="no">नहीं</string>
+
+
+
+
 
 </resources>

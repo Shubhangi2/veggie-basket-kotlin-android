@@ -81,9 +81,9 @@ class SingleProductInfoFragment : Fragment(), PaymentResultListener {
         val dotsIndicator = binding.wormDotsIndicator
         dotsIndicator.attachTo(binding.productImageViewPager)
 
-        binding.OfferPercentageApplied.text = "After Offer Applied ${currentProduct.offerPercentage}%"
+        binding.OfferPercentageApplied.text = "${getString(R.string.afterOfferApplied)} ${currentProduct.offerPercentage}%"
         binding.productDesc.text = currentProduct.description
-        binding.sellerNameInfo.text = "Sold by : ${currentProduct.sellerName}"
+        binding.sellerNameInfo.text = "${getString(R.string.soldby)} : ${currentProduct.sellerName}"
 
     }
 
@@ -290,7 +290,7 @@ class SingleProductInfoFragment : Fragment(), PaymentResultListener {
                 lltotalamount.text = "₹${df.format(totalPrice)}"
                 llprice.text = "₹${currentProduct.price}"
                 llquantity.text = "${quantity}"
-                SPbuynow.text = "Pay ₹${df.format(totalPrice)}"
+                SPbuynow.text = "${getString(R.string.pay)} ₹${df.format(totalPrice)}"
                 totaPrictText = df.format(totalPrice)
 
             }
