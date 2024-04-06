@@ -7,9 +7,11 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
+import androidx.lifecycle.Observer
 import androidx.navigation.fragment.findNavController
 import com.example.veggiebasket.R
 import com.example.veggiebasket.databinding.FragmentAdminProfileBinding
@@ -17,8 +19,9 @@ import com.example.veggiebasket.user.shopping.presentation.fragment.homescreen.d
 import com.example.veggiebasket.user.shopping.presentation.fragment.profilescreen.data.PersonalData
 import com.example.veggiebasket.user.shopping.presentation.fragment.profilescreen.viewmodels.LogoutViewmodel
 import com.example.veggiebasket.user.shopping.presentation.fragment.profilescreen.viewmodels.PersonalDetailViewModel
+import dagger.hilt.android.AndroidEntryPoint
 
-
+@AndroidEntryPoint
 class AdminProfileFragment : Fragment() {
     private lateinit var binding: FragmentAdminProfileBinding
     private val logoutVM by viewModels<LogoutViewmodel>()
@@ -57,6 +60,15 @@ class AdminProfileFragment : Fragment() {
                 }
             }
 
+
+            logoutVM.showDialogLiveData.observe(viewLifecycleOwner, Observer { showDialog ->
+                if (showDialog) {
+                    showLogoutDialog()
+                } else {
+                    // Handle dialog dismissal if necessary
+                }
+            })
+
             binding.apply {
                 editPersonalDetails11.setOnClickListener{
                     findNavController().navigate(R.id.action_adminProfileFragment2_to_adminnPersonalDetailsFragment)
@@ -93,4 +105,21 @@ class AdminProfileFragment : Fragment() {
     }
 
 
+    private fun showLogoutDialog() {
+        AlertDialog.Builder(requireContext())
+            .setTitle("${getString(R.string.logout)}")
+            .setMessage("${getString(R.string.reallylogout)}")
+            .setPositiveButton("${getString(R.string.yes)}") { _, _ ->
+                // Handle logout
+                logoutVM.logout()
+                logoutVM.hideDialog()
+            }
+            .setNegativeButton("${getString(R.string.no)}") { dialog, _ ->
+                // Dismiss the dialog
+                dialog.dismiss()
+                logoutVM.hideDialog()
+            }
+            .setCancelable(false)
+            .show()
+    }
 }
