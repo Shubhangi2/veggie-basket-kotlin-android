@@ -43,7 +43,7 @@ class AdminProfileFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        (requireActivity() as AppCompatActivity).supportActionBar?.title = "Your Account"
+        (requireActivity() as AppCompatActivity).supportActionBar?.title = getString(R.string.myaccount)
         viewmodel.getProfileData()
         viewmodel.getProfileData.observeForever{resource->
             when(resource){
@@ -98,9 +98,10 @@ class AdminProfileFragment : Fragment() {
     @SuppressLint("SetTextI18n")
     private fun updateUi(details: PersonalData){
         binding.apply {
-            profileName11.text= "Hello, ${details.name}"
-            profileEmail11.text = "Email : ${details.email}"
-            profileNumber11.text =  "Phone : ${details.phone}"
+            profileName11.text=  "${getString(R.string.hello)}, ${details.name}"
+            profileEmail11.text = "${getString(R.string.email)} : ${details.email}"
+            profileNumber11.text = "${getString(R.string.phone)} : ${details.phone}"
+            editPersonalDetails11.text = getString(R.string.edit)
         }
     }
 
