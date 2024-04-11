@@ -90,7 +90,6 @@ class SignupFragment : Fragment() {
                         }
                     }
                     null -> {
-                        Toast.makeText(context, "null resources", Toast.LENGTH_SHORT).show()
                     }
                 }
             }

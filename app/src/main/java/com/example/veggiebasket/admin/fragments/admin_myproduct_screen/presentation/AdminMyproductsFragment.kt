@@ -51,7 +51,6 @@ class AdminMyproductsFragment : Fragment() {
 
                 }
                 is CategoryResource.Success -> {
-                    Toast.makeText(requireContext(), resource.data.toString(), Toast.LENGTH_SHORT).show()
                     viewmodel.getProductDetails()
                     fetchProduct()
 
@@ -61,7 +60,6 @@ class AdminMyproductsFragment : Fragment() {
     }
 
     fun updateUi(list: ArrayList<FetchProduct>){
-        Toast.makeText(requireContext(), "updateUi is being called", Toast.LENGTH_SHORT).show()
         binding.adminProductRV.apply {
             layoutManager = LinearLayoutManager(requireContext())
             adapter = AdminProductAdapter(

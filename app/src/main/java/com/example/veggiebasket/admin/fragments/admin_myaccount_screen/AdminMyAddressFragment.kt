@@ -38,14 +38,12 @@ class AdminMyAddressFragment : Fragment() {
         viewmodel.addressAdmin.observe(viewLifecycleOwner){resource->
             when(resource){
                 is CategoryResource.Error -> {
-                    Toast.makeText(requireContext(), "snapshot doesn't exist", Toast.LENGTH_SHORT).show()
                     binding.myaddressbuttonSubmit22.text = "${getString(R.string.addaddress)}"
                 }
                 is CategoryResource.Loading -> {
 
                 }
                 is CategoryResource.Success -> {
-                    Toast.makeText(requireContext(), "exist", Toast.LENGTH_SHORT).show()
                     binding.lladdress22.visibility = View.VISIBLE
                     binding.myaddressbuttonSubmit22.text = "${getString(R.string.changeaddress)}"
                     val data = resource.data
