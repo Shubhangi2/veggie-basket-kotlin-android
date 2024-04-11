@@ -12,5 +12,7 @@ class SplashActivity : AppCompatActivity() {
 
         startActivity(Intent(this@SplashActivity, AuthActivity::class.java))
         finish()
+
+        //Root Detection for Google Safety Net Attestation API
     }
 }

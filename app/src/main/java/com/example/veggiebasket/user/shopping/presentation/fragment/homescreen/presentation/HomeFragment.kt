@@ -60,9 +60,14 @@ class HomeFragment: Fragment() {
 
 
         homeAdapter = HomeAdapter {categoryName->
-            viewmodel.onCategoryItemClick(categoryName)
-        }
+                    viewmodel.onCategoryItemClick(categoryName)
+                }
+
+
+
         SetUpCategoryRV()
+
+
 
         viewmodel.navigationEvent.observe(viewLifecycleOwner) { event ->
             event.getContentIfNotHandled()?.let { navigationEvent ->

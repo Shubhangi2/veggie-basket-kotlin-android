@@ -1,6 +1,7 @@
 package com.example.veggiebasket.user.shopping.presentation.fragment.profilescreen
 
 import android.content.Context
+import android.content.Intent
 import android.content.SharedPreferences
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -17,6 +18,7 @@ import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProvider
 import androidx.navigation.fragment.findNavController
 import com.example.veggiebasket.R
+import com.example.veggiebasket.authentication.presentation.AuthActivity
 import com.example.veggiebasket.databinding.FragmentProfileBinding
 import com.example.veggiebasket.user.shopping.presentation.fragment.homescreen.domain.util.CategoryResource
 import com.example.veggiebasket.user.shopping.presentation.fragment.homescreen.presentation.viewmodel.HomeViewModel
@@ -123,6 +125,8 @@ class ProfileFragment: Fragment() {
                 // Handle logout
                 logoutVM.logout()
                 logoutVM.hideDialog()
+                startActivity(Intent(requireActivity(), AuthActivity::class.java))
+                requireActivity().finish()
             }
             .setNegativeButton("${getString(R.string.no)}") { dialog, _ ->
                 // Dismiss the dialog
