@@ -1,6 +1,7 @@
 package com.example.veggiebasket.user.shopping.presentation.fragment.homescreen.domain.repository
 
 import android.util.Log
+import com.example.veggiebasket.admin.fragments.admin_mysales_screen.data.MySalesData
 import com.example.veggiebasket.user.shopping.presentation.fragment.homescreen.data.CategoryData
 import com.example.veggiebasket.user.shopping.presentation.fragment.homescreen.data.FetchProduct
 import com.example.veggiebasket.user.shopping.presentation.fragment.homescreen.data.MyOrderData
@@ -124,6 +125,23 @@ class CategoryRepositoryImpl @Inject constructor(
                     }
                 }
         }
+    }
+
+    override suspend fun uploadMySales(salesData: MySalesData): CategoryResource<String> {
+        val sellerName = salesData.id
+        Log.d("abcddata", sellerName.toString())
+
+        return kotlin.coroutines.suspendCoroutine { continuation ->
+            databaseRef.child("Admin").child(sellerName).child("MySales").push().setValue(salesData)
+                .addOnCompleteListener{
+                    if(it.isSuccessful){
+                        continuation.resume(CategoryResource.Success("uploaded my sales successfully"))
+                    }else{
+                        continuation.resume(CategoryResource.Error(it.exception?.message.toString()))
+                    }
+                }
+        }
+
     }
 
     override suspend fun removeFromCart(cartItemId: String, callback: (Boolean) -> Unit): CategoryResource<String> {
