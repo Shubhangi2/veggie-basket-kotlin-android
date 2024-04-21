@@ -15,6 +15,8 @@ import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import com.example.veggiebasket.R
+import com.example.veggiebasket.admin.fragments.admin_mysales_screen.data.MySalesData
+import com.example.veggiebasket.authentication.presentation.viewmodel.AuthViewModel
 import com.example.veggiebasket.databinding.FragmentSingleProductInfoBinding
 
 import com.example.veggiebasket.user.shopping.data.PaymentEnum
@@ -49,6 +51,7 @@ class SingleProductInfoFragment : Fragment(), PaymentResultListener {
     private var quantity: Int = 0
     private var paymentMode: String ?=null
     private var totaPrictText: String = "500"
+    private val viewauth by viewModels<AuthViewModel>()
 
 
 
@@ -155,7 +158,6 @@ class SingleProductInfoFragment : Fragment(), PaymentResultListener {
 
                     }
                     is CategoryResource.Success -> {
-                        Toast.makeText(requireContext(), "details uploaded successfully", Toast.LENGTH_SHORT).show()
 
                     }
                 }
@@ -269,11 +271,33 @@ class SingleProductInfoFragment : Fragment(), PaymentResultListener {
                                     currentProduct.weight
 
                                 )
-                                if(paymentMode == PaymentEnum.CASH.toString()){
+
+
+                                val userEmail = viewauth.currentUser?.email.toString()
+                                val sellerid = emailKey(currentProduct.sellerName)
+                                Toast.makeText(requireContext(), "${sellerid}", Toast.LENGTH_SHORT).show()
+                                val salesHash = MySalesData(
+                                    sellerid,
+                                    currentProduct.name,
+                                    currentProduct.description,
+                                    currentProduct.category,
+                                    currentProduct.price,
+                                    currentProduct.offerPercentage,
+                                    currentProduct.imageUrl,
+                                    currentProduct.sellerName,
+                                    date,
+                                    quantity.toString(),
+                                    currentProduct.weight,
+                                    userEmail
+                                )
+
+
+                                    if(paymentMode == PaymentEnum.CASH.toString()){
                                     Toast.makeText(requireContext(), "Your order has been placed successfully", Toast.LENGTH_SHORT).show()
 
 
                                     viewmodel.myOrder(orderhash)
+                                    viewmodel.uploadMySales(salesHash)
                                 }else if (paymentMode == PaymentEnum.ONLINE.toString()){
                                     makePayment()
                                     viewmodel.myOrder(orderhash)
@@ -332,6 +356,10 @@ class SingleProductInfoFragment : Fragment(), PaymentResultListener {
         val month = calendar.get(Calendar.MONTH) + 1 // Calendar months are zero-based
         val day = calendar.get(Calendar.DAY_OF_MONTH)
         return "$day-$month-$year"
+    }
+    private fun emailKey(emailAddress: String): String {
+        val parts = emailAddress.split("@")
+        return parts[0]
     }
 
 }

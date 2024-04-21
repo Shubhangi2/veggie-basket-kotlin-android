@@ -5,6 +5,7 @@ import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.veggiebasket.admin.fragments.admin_mysales_screen.data.MySalesData
 import com.example.veggiebasket.authentication.domain.repository.AuthRepository
 import com.example.veggiebasket.user.shopping.presentation.fragment.homescreen.data.FetchProduct
 import com.example.veggiebasket.user.shopping.presentation.fragment.homescreen.data.MyOrderData
@@ -33,6 +34,12 @@ class ProductDetailViewModel @Inject constructor(
     private val _orderResult = MutableLiveData<CategoryResource<String>>()
     val orderResult: LiveData<CategoryResource<String>> get() = _orderResult
 
+    private val _uploadSalesData = MutableLiveData<CategoryResource<String>>()
+    val uploadSalesData :LiveData<CategoryResource<String>> get() = _uploadSalesData
+
+    private val _getMySales = MutableLiveData<CategoryResource<ArrayList<MySalesData>>>()
+    val getMySales : LiveData<CategoryResource<ArrayList<MySalesData>>> get() = _getMySales
+
     private val _removeData = MutableLiveData<CategoryResource<String>>()
     val removeData : MutableLiveData<CategoryResource<String>> = _removeData
 
@@ -52,6 +59,13 @@ class ProductDetailViewModel @Inject constructor(
         _orderResult.value = repository.myOrder(product)
     }
 
+    fun uploadMySales(item: MySalesData) = viewModelScope.launch {
+        _uploadSalesData.value = repository.uploadMySales(item)
+    }
+
+    fun getMySales() = viewModelScope.launch {
+        _getMySales.value = repository.getSalesData()
+    }
     fun removeData(orderItemId: String, callback : (Boolean)->Unit) = viewModelScope.launch {
         _removeData.value = repository.removeFromCart(orderItemId){
             if(true){
