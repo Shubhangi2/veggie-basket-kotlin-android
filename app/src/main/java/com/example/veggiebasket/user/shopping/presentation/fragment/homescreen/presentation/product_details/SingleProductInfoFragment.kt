@@ -27,6 +27,7 @@ import com.example.veggiebasket.user.shopping.presentation.fragment.homescreen.p
 import com.example.veggiebasket.user.shopping.presentation.fragment.homescreen.presentation.adapter.ImageSliderAdapter
 import com.example.veggiebasket.user.shopping.presentation.fragment.homescreen.presentation.viewmodel.HomeViewModel
 import com.example.veggiebasket.user.shopping.presentation.fragment.homescreen.presentation.viewmodel.ProductDetailViewModel
+import com.example.veggiebasket.user.shopping.presentation.fragment.profilescreen.viewmodels.MyAddressViewModel
 import com.razorpay.Checkout
 import com.razorpay.PaymentResultListener
 import dagger.hilt.android.AndroidEntryPoint
@@ -41,6 +42,7 @@ import java.util.Calendar
 class SingleProductInfoFragment : Fragment(), PaymentResultListener {
     private lateinit var binding: FragmentSingleProductInfoBinding
     private lateinit var currentProduct: FetchProduct
+    private val viewmodelAddress by viewModels<MyAddressViewModel>()
 
     private val viewmodel: ProductDetailViewModel by activityViewModels()
     private var isvisible : Boolean = false
@@ -147,6 +149,7 @@ class SingleProductInfoFragment : Fragment(), PaymentResultListener {
                     is CategoryResource.Error -> {
                         Toast.makeText(requireContext(), "${resource.message}", Toast.LENGTH_SHORT).show()
                     }
+                    is CategoryResource.Loading -> {}
                     is CategoryResource.Loading -> {
                         Toast.makeText(requireContext(), "loading", Toast.LENGTH_SHORT).show()
 
@@ -240,31 +243,47 @@ class SingleProductInfoFragment : Fragment(), PaymentResultListener {
         val date =getCurrentDateWithCalendar()
         if (quantity != 0){
                 if(currentProduct!=null){
-                    val orderhash = MyOrderData(
-                        currentProduct.id,
-                        currentProduct.name,
-                        currentProduct.description,
-                        currentProduct.category,
-                        currentProduct.price,
-                        currentProduct.offerPercentage,
-                        currentProduct.imageUrl,
-                        currentProduct.sellerName,
-                        date,
-                        quantity.toString(),
-                        currentProduct.weight
 
-                        )
-                if(paymentMode == PaymentEnum.CASH.toString()){
-                    Toast.makeText(requireContext(), "Your order has been placed successfully", Toast.LENGTH_SHORT).show()
+                    viewmodelAddress.address.observe(viewLifecycleOwner){resource->
+                        when(resource){
+                            is CategoryResource.Error -> {
+                                Toast.makeText(requireContext(), "Please add address details before proceeding for payment", Toast.LENGTH_SHORT).show()
+
+                            }
+                            is CategoryResource.Loading -> {
+
+                            }
+                            is CategoryResource.Success -> {
+                                val data = resource.data
+                                val orderhash = MyOrderData(
+                                    currentProduct.id,
+                                    currentProduct.name,
+                                    currentProduct.description,
+                                    currentProduct.category,
+                                    currentProduct.price,
+                                    currentProduct.offerPercentage,
+                                    currentProduct.imageUrl,
+                                    currentProduct.sellerName,
+                                    date,
+                                    quantity.toString(),
+                                    currentProduct.weight
+
+                                )
+                                if(paymentMode == PaymentEnum.CASH.toString()){
+                                    Toast.makeText(requireContext(), "Your order has been placed successfully", Toast.LENGTH_SHORT).show()
 
 
-                    viewmodel.myOrder(orderhash)
-                }else if (paymentMode == PaymentEnum.ONLINE.toString()){
-                    makePayment()
-                    viewmodel.myOrder(orderhash)
-                }else if(paymentMode == null){
-                    Toast.makeText(requireContext(), "Please select mode of payment", Toast.LENGTH_SHORT).show()
-                }
+                                    viewmodel.myOrder(orderhash)
+                                }else if (paymentMode == PaymentEnum.ONLINE.toString()){
+                                    makePayment()
+                                    viewmodel.myOrder(orderhash)
+                                }else if(paymentMode == null){
+                                    Toast.makeText(requireContext(), "Please select mode of payment", Toast.LENGTH_SHORT).show()
+                                }
+
+                            }
+                        }
+                    }
             }else{
                     Toast.makeText(requireContext(), "product details are null", Toast.LENGTH_SHORT).show()
 
