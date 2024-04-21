@@ -9,6 +9,7 @@ data class FetchProduct(
     val offerPercentage: String = "",
     val imageUrl: Map<String, String> = emptyMap(),
     val sellerName: String = "",
-    val weight: String=""
+    val weight: String="",
+    val sellerEmail: String=""
 )
 

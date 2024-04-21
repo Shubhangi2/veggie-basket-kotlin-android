@@ -65,7 +65,7 @@ class ProfileFragment: Fragment() {
         viewmodel.getProfileData.observeForever{resource->
             when(resource){
                 is CategoryResource.Error -> {
-                    Toast.makeText(requireContext(), resource.message, Toast.LENGTH_SHORT).show()
+
 
                 }
                 is CategoryResource.Loading -> {

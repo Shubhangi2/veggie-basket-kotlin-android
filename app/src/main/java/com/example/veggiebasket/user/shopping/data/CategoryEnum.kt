@@ -2,7 +2,7 @@ package com.example.veggiebasket.user.shopping.data
 
 enum class CategoryEnum(val displayName: String) {
     Special("Special"),
-    Fruits("Fruites"),
+    Fruits("Fruits"),
     Vegetables("Vegetables"),
     DryFruite("Dry Fruites"),
     Exotic("Exotic Veggies"),
