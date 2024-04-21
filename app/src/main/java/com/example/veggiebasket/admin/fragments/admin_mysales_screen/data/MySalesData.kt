@@ -12,6 +12,7 @@ data class MySalesData(
     val date: String = "",
     val qty: String="",
     val weight: String = "",
-    val userId: String = ""
+    val userId: String = "",
+    val sellerEmail: String = ""
 
 )

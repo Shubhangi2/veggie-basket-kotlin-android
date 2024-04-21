@@ -178,6 +178,7 @@ class AdminHomeFragment : Fragment() {
         userkey = authViewModel.currentUser?.email?.let { emailKey(it) }
         val productKey = dbref.child(userkey!!).child("MyProducts").push().key.toString()
         val sellerName = authViewModel.currentUser?.displayName.toString()
+        val sellerEmail = authViewModel.currentUser?.email.toString()
 
         val imageMap = generateRandomKeyMap(imageUriList)
 
@@ -190,7 +191,8 @@ class AdminHomeFragment : Fragment() {
             offer,
             imageMap,
             sellerName,
-            weight
+            weight,
+            sellerEmail
         )
 
         dbref.child(userkey!!).child("MyProducts").child(productKey).setValue(product)

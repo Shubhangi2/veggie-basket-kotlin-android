@@ -129,11 +129,11 @@ class CategoryRepositoryImpl @Inject constructor(
     }
 
     override suspend fun uploadMySales(salesData: MySalesData): CategoryResource<String> {
-        val sellerName = salesData.id
-        Log.d("abcddata", sellerName.toString())
+
+        val sellerEmail= GetEmailKey.emailKey(salesData.sellerEmail)
 
         return kotlin.coroutines.suspendCoroutine { continuation ->
-            databaseRef.child("Admin").child(sellerName).child("MySales").push().setValue(salesData)
+            databaseRef.child("Admin").child(sellerEmail).child("MySales").push().setValue(salesData)
                 .addOnCompleteListener{
                     if(it.isSuccessful){
                         continuation.resume(CategoryResource.Success("uploaded my sales successfully"))

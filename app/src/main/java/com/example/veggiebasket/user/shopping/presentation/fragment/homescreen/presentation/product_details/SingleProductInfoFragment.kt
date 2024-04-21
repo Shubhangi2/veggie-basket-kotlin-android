@@ -268,14 +268,14 @@ class SingleProductInfoFragment : Fragment(), PaymentResultListener {
                                     currentProduct.sellerName,
                                     date,
                                     quantity.toString(),
-                                    currentProduct.weight
+                                    currentProduct.weight,
+
 
                                 )
 
 
                                 val userEmail = viewauth.currentUser?.email.toString()
-                                val sellerid = emailKey(currentProduct.sellerName)
-                                Toast.makeText(requireContext(), "${sellerid}", Toast.LENGTH_SHORT).show()
+                                val sellerid = emailKey(currentProduct.id)
                                 val salesHash = MySalesData(
                                     sellerid,
                                     currentProduct.name,
@@ -288,7 +288,8 @@ class SingleProductInfoFragment : Fragment(), PaymentResultListener {
                                     date,
                                     quantity.toString(),
                                     currentProduct.weight,
-                                    userEmail
+                                    userEmail,
+                                    currentProduct.sellerEmail
                                 )
 
 
