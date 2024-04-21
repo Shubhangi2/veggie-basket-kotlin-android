@@ -13,6 +13,7 @@ interface CategoryRepository {
     suspend fun addToCart(cartItem: FetchProduct): CategoryResource<String>
     suspend fun myOrder(orderItem: MyOrderData): CategoryResource<String>
     suspend fun uploadMySales(salesData: MySalesData): CategoryResource<String>
+    suspend fun getSalesData(): CategoryResource<ArrayList<MySalesData>>
     suspend fun removeFromCart(
         cartItemId: String,
         callback: (Boolean) -> Unit

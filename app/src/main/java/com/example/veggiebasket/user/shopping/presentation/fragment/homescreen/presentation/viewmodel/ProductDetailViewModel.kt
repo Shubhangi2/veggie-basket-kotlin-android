@@ -37,6 +37,9 @@ class ProductDetailViewModel @Inject constructor(
     private val _uploadSalesData = MutableLiveData<CategoryResource<String>>()
     val uploadSalesData :LiveData<CategoryResource<String>> get() = _uploadSalesData
 
+    private val _getMySales = MutableLiveData<CategoryResource<ArrayList<MySalesData>>>()
+    val getMySales : LiveData<CategoryResource<ArrayList<MySalesData>>> get() = _getMySales
+
     private val _removeData = MutableLiveData<CategoryResource<String>>()
     val removeData : MutableLiveData<CategoryResource<String>> = _removeData
 
@@ -60,6 +63,9 @@ class ProductDetailViewModel @Inject constructor(
         _uploadSalesData.value = repository.uploadMySales(item)
     }
 
+    fun getMySales() = viewModelScope.launch {
+        _getMySales.value = repository.getSalesData()
+    }
     fun removeData(orderItemId: String, callback : (Boolean)->Unit) = viewModelScope.launch {
         _removeData.value = repository.removeFromCart(orderItemId){
             if(true){

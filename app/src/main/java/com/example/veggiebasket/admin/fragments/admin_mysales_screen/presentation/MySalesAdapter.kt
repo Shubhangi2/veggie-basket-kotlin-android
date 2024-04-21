@@ -28,7 +28,7 @@ class MySalesAdapter(
                 price5.text = "${context.getString(R.string.price)} : ₹${product.price}"
                 quantity5.text = "${context.getString(R.string.quantity)}: ${product.qty}"
                 totalAmount5.text = "₹${product.qty.toInt() * product.price.toInt()}"
-                DeliveryAt.text = "${context.getString(R.string.soldby)}: ${product.sellerName}"
+                DeliveryAt.text = "${context.getString(R.string.orderedBy)}: ${product.userId}"
 
 
                 val imageUrlMap = product.imageUrl

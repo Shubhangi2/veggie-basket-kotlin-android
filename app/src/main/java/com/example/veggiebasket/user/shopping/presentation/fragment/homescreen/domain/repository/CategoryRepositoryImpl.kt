@@ -6,6 +6,7 @@ import com.example.veggiebasket.user.shopping.presentation.fragment.homescreen.d
 import com.example.veggiebasket.user.shopping.presentation.fragment.homescreen.data.FetchProduct
 import com.example.veggiebasket.user.shopping.presentation.fragment.homescreen.data.MyOrderData
 import com.example.veggiebasket.user.shopping.presentation.fragment.homescreen.domain.util.CategoryResource
+import com.example.veggiebasket.util.GetEmailKey
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.database.DataSnapshot
 import com.google.firebase.database.DatabaseError
@@ -142,6 +143,35 @@ class CategoryRepositoryImpl @Inject constructor(
                 }
         }
 
+    }
+
+    override suspend fun getSalesData(): CategoryResource<ArrayList<MySalesData>> {
+        val sellerEmail = auth?.currentUser?.email.toString()
+        val sellerId = GetEmailKey.emailKey(sellerEmail)
+        return kotlin.coroutines.suspendCoroutine { continuation ->
+            databaseRef.child("Admin").child(sellerId).child("MySales")
+                .addValueEventListener(object:ValueEventListener{
+                    override fun onDataChange(snapshot: DataSnapshot) {
+                        if(snapshot.exists()){
+                            var arraylist : ArrayList<MySalesData> = arrayListOf()
+
+                            for(details in snapshot.children){
+                                val result = details.getValue(MySalesData::class.java)
+                                arraylist.add(result!!)
+                            }
+
+                            continuation.resume(CategoryResource.Success(arraylist))
+                        }else{
+                            continuation.resume(CategoryResource.Error("No Sales exist"))
+                        }
+                    }
+
+                    override fun onCancelled(error: DatabaseError) {
+                        TODO("Not yet implemented")
+                    }
+
+                })
+        }
     }
 
     override suspend fun removeFromCart(cartItemId: String, callback: (Boolean) -> Unit): CategoryResource<String> {

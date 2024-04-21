@@ -158,7 +158,6 @@ class SingleProductInfoFragment : Fragment(), PaymentResultListener {
 
                     }
                     is CategoryResource.Success -> {
-                        Toast.makeText(requireContext(), "details uploaded successfully", Toast.LENGTH_SHORT).show()
 
                     }
                 }
@@ -274,7 +273,7 @@ class SingleProductInfoFragment : Fragment(), PaymentResultListener {
                                 )
 
 
-                                val uid = viewauth.currentUser?.uid.toString()
+                                val userEmail = viewauth.currentUser?.email.toString()
                                 val sellerid = emailKey(currentProduct.sellerName)
                                 Toast.makeText(requireContext(), "${sellerid}", Toast.LENGTH_SHORT).show()
                                 val salesHash = MySalesData(
@@ -289,7 +288,7 @@ class SingleProductInfoFragment : Fragment(), PaymentResultListener {
                                     date,
                                     quantity.toString(),
                                     currentProduct.weight,
-                                    uid
+                                    userEmail
                                 )
 
 

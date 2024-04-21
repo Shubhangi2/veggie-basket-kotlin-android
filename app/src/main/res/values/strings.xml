@@ -33,6 +33,7 @@
     <string name="mybasket">My Basket</string>
     <string name="myorder">My Order</string>
     <string name="soldby">Sold by</string>
+    <string name="orderedBy">Ordered by</string>
 
     //menus
     <string name="home">Home</string>
